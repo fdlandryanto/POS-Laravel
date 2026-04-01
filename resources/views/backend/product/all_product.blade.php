@@ -51,10 +51,10 @@
                                     </div>
                                 </td>
                                 <td>{{ $item->product_code }}</td>
-                                <td>{{ $item['category']['category_name'] }}</td>
+                                <td>{{ $item['category']['category_name'] ?? 'N/A' }}</td>
                                 <td>Rp {{ number_format($item->selling_price, 0, ',', '.') }}</td>
                                 <td>{{ $item->product_store }}</td>
-                                <td>{{ $item['supllier']['name'] }}</td>
+                                <td>{{ $item['supllier']['name'] ?? 'N/A' }}</td>
                                 <td class="action-table-data">
                                     <div class="edit-delete-action">
                                         <a class="me-2 edit-icon  p-2" href="{{ route('product.details', $item->id) }}">
