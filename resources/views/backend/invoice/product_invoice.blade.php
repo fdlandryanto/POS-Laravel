@@ -4,36 +4,57 @@
     <meta charset="UTF-8">
     <title>Struk Pembelian</title>
     <style>
-        * {
-            font-family: monospace;
-            font-size: 12px;
+        @page {
+            margin: 0;
+            size: 80mm 210mm;
         }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            color: #000;
+        }
+
         body {
-            width: 300px;
-            margin: auto;
-            padding: 10px;
+            width: 72mm;
+            margin: 0 auto;
+            padding: 5px 0;
             background: #fff;
         }
+
         .text-center {
             text-align: center;
         }
+
         .text-right {
             text-align: right;
         }
+
         .line {
             border-top: 1px dashed #000;
-            margin: 5px 0;
+            margin: 8px 0;
         }
+
         .row {
             display: flex;
             justify-content: space-between;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
         }
+
         td {
             padding: 2px 0;
+            vertical-align: top;
+        }
+
+        .item-name {
+            max-width: 45mm;
+            word-wrap: break-word;
+            padding-right: 5px;
         }
     </style>
 </head>
@@ -66,7 +87,7 @@
                     $total += $lineTotal;
                 @endphp
                 <tr>
-                    <td>{{ $item->name }}</td>
+                    <td class="item-name">{{ $item->name }}</td>
                     <td class="text-right">{{ $item->qty }} x {{ number_format($item->price, 0, ',', '.') }}</td>
                 </tr>
                 <tr>
